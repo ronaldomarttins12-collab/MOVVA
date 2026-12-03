@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f7f8">
+<title>MOVVA — Sua dose diária de movimento</title>
+<style>
+:root{--ink:#252b24;--muted:#788071;--green:#203e31;--lime:#c5f078;--line:#e0e5dc;--paper:#fff;--bg:#f6f7f8;--soft:#eff4e8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.top{height:154px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:24px max(5vw,24px)}
+.logo{font-size:36px;font-weight:850;letter-spacing:-2px}.topright{display:flex;align-items:center;gap:22px;font-size:20px}.location{border:0;background:none;color:var(--ink);display:flex;gap:12px;align-items:center}.location svg{color:#6c9145}.bell{width:76px;height:76px;border:1px solid var(--line);border-radius:50%;background:white;display:grid;place-items:center;position:relative}.bell-dot{position:absolute;right:8px;top:7px;width:13px;height:13px;border-radius:50%;background:#d45b4d;border:2px solid #fff;display:none}.bell.has-alert .bell-dot{display:block}
+.nav{height:100px;background:#fff;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;padding:0 24px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav button{flex:0 0 auto;min-width:150px;border:0;border-bottom:3px solid transparent;background:white;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 22px;color:var(--ink);font-size:20px}.nav button.active{border-color:#63863d;font-weight:750}.nav svg{width:29px;height:29px;stroke:currentColor;fill:none;stroke-width:1.8}
+main{max-width:1120px;margin:0 auto;padding:38px 24px 80px}.eyebrow{color:#7d8577;font-size:18px;margin:0 0 18px}.hero-title{font-size:48px;line-height:1.2;letter-spacing:-1.8px;margin:0 0 20px;font-weight:800}.arrow{color:#7da447}.sub{font-size:22px;color:var(--muted);margin:0 0 30px}.outline-btn{height:68px;border:1px solid #d8e0d1;border-radius:22px;background:#fff;padding:0 26px;font-size:20px;font-weight:650;display:inline-flex;align-items:center;gap:14px;color:var(--ink)}.outline-btn svg{width:28px;height:28px}
+.promo{margin:48px 0;background:var(--green);color:white;border-radius:34px;padding:48px;min-height:390px;position:relative;overflow:hidden}.promo:after{content:"ϟ";position:absolute;right:55px;top:28px;font-size:300px;line-height:1;color:#9bc36b;opacity:.95;transform:rotate(10deg)}.promo .tag{display:inline-block;border:1px solid #718b70;border-radius:40px;padding:10px 18px;color:#d9efb7;font-size:16px;position:relative;z-index:1}.promo h2{font-size:42px;line-height:1.2;max-width:600px;margin:30px 0 20px;position:relative;z-index:1}.promo p{font-size:20px;line-height:1.6;color:#d5e1d9;max-width:570px;position:relative;z-index:1}.lime-btn{border:0;border-radius:16px;background:var(--lime);color:#253323;font-size:20px;font-weight:750;padding:18px 28px;margin-top:14px;position:relative;z-index:1}
+.story,.card,.empty,.notice{background:#fff;border:1px solid var(--line);border-radius:28px}.story{padding:28px 34px;display:flex;align-items:center;gap:32px;margin:48px 0}.storyplus{width:104px;height:104px;border:3px dashed #cbd4c1;border-radius:50%;background:#f4f6f1;color:#7e8d6f;font-size:42px;display:grid;place-items:center}.story p{font-size:20px;color:var(--muted);line-height:1.5}.section-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:54px 0 28px}.section-head h2{font-size:28px;margin:0}.filter-btn{border:0;background:none;color:#6f7967;font-size:19px;display:flex;gap:12px;align-items:center}.search{width:100%;height:76px;border:1px solid var(--line);border-radius:22px;background:#fff;padding:0 26px;font-size:20px;outline:none;margin:8px 0 24px}.search:focus{border-color:#829e5a;box-shadow:0 0 0 3px #e7efd9}
+.chips{display:flex;gap:12px;overflow-x:auto;padding:8px 0 20px;scrollbar-width:none}.chip{white-space:nowrap;border:1px solid var(--line);border-radius:40px;background:white;color:#727b6c;padding:15px 25px;font-size:18px}.chip.active{background:#244331;color:#fff;border-color:#244331}
+.feed-card{overflow:hidden;margin:20px 0 36px}.profile{display:flex;align-items:center;gap:16px;padding:24px 28px}.avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#253f34,#8da66d);display:grid;place-items:center;color:white;font-weight:800;font-size:21px;flex-shrink:0}.person{font-size:20px;font-weight:750}.meta{font-size:16px;color:var(--muted);margin-top:6px}.kind{margin-left:auto;background:var(--soft);color:#5d773d;padding:10px 16px;border-radius:30px;font-size:16px}
+.photo{height:330px;background:linear-gradient(130deg,#192b25,#667568 45%,#c3c9bd);display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;position:relative;overflow:hidden}.photo:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 48px,#ffffff18 50px 53px)}.photo span{z-index:1;background:#14251d99;padding:12px 18px;border-radius:30px}
+.actions{display:flex;gap:26px;padding:20px 28px}.actions button{border:0;background:none;color:var(--ink);font-size:18px;display:flex;align-items:center;gap:8px}.actions .save{margin-left:auto}.actions button.on{color:#6d963f}.caption{padding:0 28px 26px;font-size:19px;line-height:1.65}.caption strong{margin-right:8px}.caption small{display:block;color:var(--muted);margin-top:18px;font-size:15px}
+.pro-card{padding:26px;margin:18px 0}.pro-image{height:220px;border-radius:20px;background:linear-gradient(140deg,#182d24,#82917a 55%,#c4c9bd);display:grid;place-items:center;color:#fff;font-size:18px;margin-bottom:24px}.pro-card h3{font-size:23px;margin:0 0 8px}.pro-card p{color:var(--muted);font-size:18px;line-height:1.5}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.small-btn{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 18px;font-weight:650}.notice{padding:42px 48px;margin:28px 0 48px}.notice .symbol{font-size:42px;color:#6d9145}.notice h2{font-size:30px;margin:24px 0}.notice p{font-size:19px;color:var(--muted);line-height:1.8}.empty{padding:55px 32px;text-align:center;color:#718063;font-size:19px;line-height:1.7;border-style:dashed}.chat-list{display:grid;gap:12px}.chat-item{display:flex;align-items:center;gap:16px;padding:20px 22px;border:1px solid var(--line);border-radius:20px;background:#fff;text-align:left;width:100%}.chat-item .avatar{width:52px;height:52px;font-size:17px}.chat-item strong{display:block;color:var(--ink);font-size:17px}.chat-item small{display:block;color:var(--muted);margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(65vw,520px)}.chat-thread{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px}.chat-head{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}.chat-messages{display:flex;flex-direction:column;gap:10px;min-height:220px;max-height:48vh;overflow:auto;padding:8px 2px}.bubble{max-width:82%;padding:12px 15px;border-radius:18px;background:#f0f3eb;color:var(--ink);align-self:flex-start;overflow-wrap:anywhere}.bubble.mine{background:#dff0c5;align-self:flex-end}.bubble small{display:block;color:#68745e;font-size:11px;margin-top:6px}.chat-compose{display:flex;gap:10px;margin-top:14px}.chat-compose textarea{flex:1;min-width:0;resize:vertical;border:1px solid var(--line);border-radius:14px;padding:13px;font:inherit}.chat-compose button{align-self:stretch}
+.listing{padding:24px 28px;margin:16px 0;display:flex;justify-content:space-between;align-items:center;gap:20px}.listing h3{margin:0 0 8px;font-size:20px}.listing p{margin:0;color:var(--muted);line-height:1.5}.status{background:var(--soft);color:#59763a;padding:8px 12px;border-radius:20px;white-space:nowrap}
+.modal-back{position:fixed;inset:0;background:#17231dcc;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}.modal{background:#fff;border-radius:24px;padding:28px;width:min(520px,100%);max-height:90vh;overflow:auto}.modal h2{margin-top:0}.modal input,.modal select,.modal textarea{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;margin:8px 0 16px}.close{float:right;border:0;background:none;font-size:26px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#203e31;color:white;padding:14px 22px;border-radius:30px;display:none;z-index:9}
+@media(max-width:650px){.top{height:118px;padding:16px 20px}.logo{font-size:30px}.topright{gap:8px;font-size:15px}.bell{width:54px;height:54px}.nav{height:76px;padding:0 8px}.nav button{min-width:120px;font-size:16px;gap:8px;padding:0 14px}.nav svg{width:24px;height:24px}main{padding:28px 18px 60px}.eyebrow{font-size:15px}.hero-title{font-size:36px}.sub{font-size:17px;line-height:1.5}.outline-btn{height:60px;font-size:17px;border-radius:18px}.promo{padding:30px 26px;min-height:370px;margin:34px 0;border-radius:28px}.promo:after{font-size:190px;right:6px;top:85px;opacity:.35}.promo h2{font-size:32px}.promo p{font-size:17px}.lime-btn{font-size:17px;padding:16px 20px}.story{padding:20px;gap:18px;margin:34px 0}.storyplus{width:82px;height:82px}.story p{font-size:16px}.section-head{margin:42px 0 20px}.section-head h2{font-size:23px}.search{height:64px;font-size:16px;padding:0 18px}.chip{font-size:16px;padding:13px 20px}.profile{padding:18px}.avatar{width:54px;height:54px}.person{font-size:17px}.meta{font-size:14px}.kind{font-size:13px;padding:8px 11px}.photo{height:235px}.actions{padding:16px 18px;gap:18px}.actions button{font-size:15px}.caption{padding:0 18px 22px;font-size:17px}.notice{padding:28px 24px}.notice h2{font-size:25px}.notice p{font-size:17px}.listing{padding:20px;align-items:flex-start}.listing h3{font-size:18px}.listing p{font-size:15px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="logo">movva.</div>
+ <div class="topright"><button class="location" onclick="openLocation()"><svg width="27" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="city">Definir localização</span>⌄</button><button id="authBtn" class="small-btn" style="white-space:nowrap" onclick="openAuth()">Entrar</button><button id="notificationBell" class="bell" onclick="openNotifications()" aria-label="Notificações"><span class="bell-dot"></span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9M10 21h4"/></svg></button></div>
+</header>
+<nav class="nav" id="nav">
+<button data-page="feed" class="active"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z"/></svg>Feed</button>
+<button data-page="explorar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15.5 8.5-2.5 6-6 2.5 2.5-6z"/></svg>Explorar</button>
+<button data-page="agendamentos"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 10h18"/></svg>Agendamentos</button>
+<button data-page="pagamentos"><svg viewBox="0 0 24 24"><path d="M3 6h16a2 2 0 0 1 2 2v13H5a2 2 0 0 1-2-2z"/><path d="M3 6V4a2 2 0 0 1 2-2h14v4m-2 8h4"/></svg>Pagamentos</button>
+<button data-page="mensagens"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.8-4.5A8.5 8.5 0 1 1 21 11.5Z"/></svg>Mensagens</button>
+<button data-page="salvos"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Salvos</button>
+</nav>
+<main id="app"></main>
+<div class="modal-back" id="modal"><div class="modal"><button class="close" onclick="closeModal()">×</button><div id="modalbody"></div></div></div><div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0"></script>
+<script>
+const MOVVA_SUPABASE_URL="https://adgmfnrbwxwpsvvzqtjj.supabase.co";
+const MOVVA_SUPABASE_KEY="sb_publishable_fPOexv5uWNBmhk5QgT2NMQ_bSN4htNS";
+const movvaSupabase=window.supabase.createClient(MOVVA_SUPABASE_URL,MOVVA_SUPABASE_KEY);
+const app=document.getElementById('app');let page='feed',category='Todos',query='',saved=new Set(),liked=new Set(),posts=[],stories=[],currentUser=null,activeConversationId=null,activeConversationName='',discoveryCity=localStorage.getItem('movva_city')||'',discoveryNeighborhood=localStorage.getItem('movva_neighborhood')||'',discoveryProfiles=[],realtimeChannel=null,hasNewNotification=false;
+
+function setNotificationAlert(message, destination){
+ hasNewNotification=true;const bell=document.getElementById('notificationBell');if(bell)bell.classList.add('has-alert');
+ toast(message);window.movvaLastNotificationDestination=destination||'mensagens';
+}
+function openNotifications(){
+ if(!currentUser){openAuth();toast('Entre para receber suas notificações.');return}
+ const dest=window.movvaLastNotificationDestination||'mensagens';hasNewNotification=false;
+ const bell=document.getElementById('notificationBell');if(bell)bell.classList.remove('has-alert');
+ go(dest);
+}
+function startRealtime(){
+ if(realtimeChannel){movvaSupabase.removeChannel(realtimeChannel);realtimeChannel=null}
+ if(!currentUser)return;
+ realtimeChannel=movvaSupabase.channel('movva-live-'+currentUser.id)
+  .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},payload=>{
+   const row=payload.new||{};if(row.sender_id===currentUser?.id)return;
+   setNotificationAlert('Você recebeu uma nova mensagem.','mensagens');
+   if(page==='mensagens'){if(activeConversationId===row.conversation_id)loadConversationMessages();else if(!activeConversationId)loadConversations();}
+  })
+  .on('postgres_changes',{event:'UPDATE',schema:'public',table:'bookings'},payload=>{
+   const row=payload.new||{};if(row.student_id!==currentUser?.id&&row.professional_id!==currentUser?.id)return;
+   setNotificationAlert('Um agendamento foi atualizado.','agendamentos');
+   if(page==='agendamentos')loadBookings();
+  })
+  .subscribe(status=>{if(status==='CHANNEL_ERROR')console.warn('Não foi possível conectar às atualizações em tempo real do MOVVA.');});
+}
+function shell(title,sub='Pessoas reais. Novas conexões. Sua melhor versão.'){return `<p class="eyebrow">SUA DOSE DIÁRIA DE MOVIMENTO</p><h1 class="hero-title">${title} <span class="arrow">↗</span></h1><p class="sub">${sub}</p><button class="outline-btn" onclick="go('explorar')">◉ &nbsp; Encontrar personal</button>`}
+function initials(name='MOVVA'){return name.split(' ').filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'M'}
+function feedCard(p){const name=p.profile?.display_name||'Membro MOVVA';const meta=[p.profile?.account_type==='profissional'?'Profissional':'Comunidade',p.profile?.neighborhood,p.profile?.city].filter(Boolean).join(' · ');return `<article class="card feed-card"><div class="profile"><div class="avatar">${initials(name)}</div><div><div class="person">${escapeHtml(name)}</div><div class="meta">${escapeHtml(meta||'Comunidade MOVVA')}</div></div><span class="kind">${escapeHtml(p.category||'Geral')}</span></div>${p.image_url?`<img class="photo" style="width:100%;object-fit:cover" src="${escapeAttr(p.image_url)}" alt="Imagem da publicação">`:`<div class="photo"><span>MOVIMENTO QUE INSPIRA</span></div>`}<div class="actions"><button class="${liked.has(p.id)?'on':''}" onclick="like('${p.id}')">♡ Curtir</button><button onclick="toast('Comentários serão adicionados na próxima etapa')">▢</button><button onclick="sharePost('${p.id}')">➤</button><button class="save ${saved.has(p.id)?'on':''}" onclick="save('${p.id}')">${saved.has(p.id)?'★':'♧'}</button></div><div class="caption">${escapeHtml(p.content)}<small>${new Date(p.created_at).toLocaleString('pt-BR')}</small></div></article>`}
+function escapeHtml(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function escapeAttr(v=''){return escapeHtml(v)}
+function safeArg(v=''){return encodeURIComponent(String(v)).replace(/'/g,'%27')}
+async function loadFeed(){
+ const {data:postRows,error}=await movvaSupabase.from('posts').select('*').order('created_at',{ascending:false}).limit(50);
+ if(error){console.error(error);toast('Não foi possível carregar o feed.');return}
+ const ids=[...new Set((postRows||[]).map(x=>x.user_id))];let profiles={};
+ if(ids.length){const {data:pr}=await movvaSupabase.from('profiles').select('id,display_name,account_type,city,neighborhood').in('id',ids);(pr||[]).forEach(x=>profiles[x.id]=x)}
+ posts=(postRows||[]).map(x=>({...x,profile:profiles[x.user_id]}));
+ await loadLikes();
+ const {data:storyRows}=await movvaSupabase.from('stories').select('*').gt('expires_at',new Date().toISOString()).order('created_at',{ascending:false}).limit(30);
+ stories=storyRows||[];renderList();renderStories();
+}
+async function loadSaved(){saved.clear();const {data:{user}}=await movvaSupabase.auth.getUser();if(!user)return;const {data}=await movvaSupabase.from('saved_posts').select('post_id');(data||[]).forEach(x=>saved.add(x.post_id));}
+async function loadLikes(){liked.clear();const {data:{user}}=await movvaSupabase.auth.getUser();if(!user)return;const ids=posts.map(x=>x.id);if(!ids.length)return;const {data}=await movvaSupabase.from('post_likes').select('post_id').eq('user_id',user.id).in('post_id',ids);(data||[]).forEach(x=>liked.add(x.post_id));}
+function renderStories(){const el=document.getElementById('storiesList');if(!el)return;el.innerHTML=stories.length?stories.map(st=>`<button class="small-btn" style="margin:5px" onclick="viewStory('${st.id}')">${escapeHtml(st.content.slice(0,38))} · story</button>`).join(''):'<span style="color:var(--muted)">Ainda não há stories publicados.</span>'}
+async function viewStory(id){const st=stories.find(x=>x.id===id);if(st)alert(st.content)}
+function sharePost(id){const p=posts.find(x=>x.id===id);if(!p)return;const txt=`${p.content} — MOVVA`;if(navigator.share)navigator.share({title:'MOVVA',text:txt}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>toast('Texto copiado!'));else toast('Compartilhamento indisponível neste navegador')}
+function filters(){return `<div class="section-head"><h2>${page==='salvos'?'Sua coleção de inspiração':page==='feed'?'Na sua comunidade':'Perto de você'}</h2><button class="filter-btn" onclick="openFilters()">☷ &nbsp; Filtros</button></div><input class="search" placeholder="⌕  Busque inspiração, pessoas e movimento..." value="${query}" oninput="query=this.value;renderList()"><div class="chips">${['Todos','Musculação','Funcional','Corrida','Yoga','Pilates'].map(x=>`<button class="chip ${category===x?'active':''}" onclick="category='${x}';render()">${x}</button>`).join('')}</div>`}
+function renderList(){let list=posts.filter(p=>(category==='Todos'||p.category===category)&&(`${p.content} ${p.category} ${p.profile?.display_name||''} ${p.profile?.city||''}`).toLowerCase().includes(query.toLowerCase()));if(page==='salvos')list=list.filter(p=>saved.has(p.id));let el=document.getElementById('list');if(el)el.innerHTML=list.length?list.map(feedCard).join(''):`<div class="empty">${page==='salvos'?'Você ainda não salvou publicações.':'Ainda não há publicações por aqui. Quando você e os membros da MOVVA começarem a publicar, elas aparecerão neste feed.'}</div>`}
+function render(){
+document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+let title={feed:'Bora se movimentar?',explorar:'Encontre sua próxima conexão',agendamentos:'Agendamentos',pagamentos:'Pagamentos',mensagens:'Mensagens',salvos:'Salvos'}[page];
+let out=shell(title);
+if(page==='feed'){out+=`<section class="promo"><span class="tag">● SEU MOVIMENTO, SUA CONEXÃO</span><h2>O próximo passo<br>é mais fácil <span style="color:#c5f078">junto.</span></h2><p>Encontre seu personal, agende uma diária e transforme sua rotina.</p><button class="lime-btn" onclick="go('explorar')">Explore perto de você　→</button></section><section class="story"><button class="storyplus" onclick="openComposer('story')">＋</button><div><strong>Seu story</strong><p>Compartilhe um momento com validade de 24 horas.</p><div id="storiesList" style="margin-top:10px"></div></div></section><div class="row" style="margin:10px 0 22px"><button class="lime-btn" onclick="openComposer('post')">＋ Criar publicação</button></div>${filters()}<div id="list"></div>`}
+if(page==='explorar'){out+=`<div class="section-head"><h2>Profissionais cadastrados</h2><button class="filter-btn" onclick="openLocation()">⌖ ${escapeHtml(discoveryCity||'Definir cidade')}</button></div><p class="sub" style="font-size:16px">A busca considera os dados de cidade e bairro informados no perfil. A distância por GPS será adicionada quando houver coordenadas cadastradas.</p><input class="search" placeholder="Buscar nome ou especialidade..." value="${escapeAttr(query)}" oninput="query=this.value;loadDiscoverProfiles()"><div class="chips">${['Todos','Musculação','Funcional','Corrida','Yoga','Pilates'].map(x=>`<button class="chip ${category===x?'active':''}" onclick="category='${x}';loadDiscoverProfiles()">${x}</button>`).join('')}</div><div id="discoverList"><div class="empty">Carregando profissionais...</div></div>`}
+if(page==='agendamentos'){out+=`<div class="notice"><div class="symbol">▦</div><h2>Seus horários, suas conexões</h2><p>Solicite uma sessão com um profissional cadastrado. O pedido ficará pendente até o profissional confirmar. Nenhum pagamento é processado nesta etapa.</p><button class="lime-btn" onclick="go('explorar')">Encontrar profissionais</button></div><div class="section-head"><h2>Minhas solicitações</h2><button class="filter-btn" onclick="loadBookings()">↻ Atualizar</button></div><div id="bookingList"><div class="empty">Carregando seus agendamentos...</div></div>`}
+if(page==='pagamentos'){out+=`<div class="notice"><div class="symbol">▣</div><h2>Transparência em cada diária</h2><p>Nenhuma cobrança é feita nesta versão. A integração com um provedor de pagamentos ainda precisa ser configurada. Solicitações não representam pagamentos ou reservas confirmadas.</p><button class="lime-btn" onclick="go('explorar')">Explorar profissionais</button></div><div class="empty">Os profissionais cadastrados serão exibidos aqui quando os primeiros contratos forem fechados.</div>`}
+if(page==='mensagens'){out+=`<div class="section-head"><h2>${activeConversationId?'Conversa':'Suas conversas'}</h2>${activeConversationId?'<button class="filter-btn" onclick="backToConversations()">← Voltar</button>':'<button class="filter-btn" onclick="loadConversations()">↻ Atualizar</button>'}</div><div id="messagesArea"><div class="empty">Carregando mensagens...</div></div>`}
+if(page==='salvos'){out+=filters()+`<div id="list"></div>`}
+app.innerHTML=out;if(page==='feed'||page==='salvos')renderList();if(page==='explorar')loadDiscoverProfiles();if(page==='feed')renderStories();if(page==='agendamentos')loadBookings();if(page==='mensagens'){if(activeConversationId)loadConversationMessages();else loadConversations();}
+}
+function go(p){page=p;query='';category='Todos';render();window.scrollTo({top:0,behavior:'smooth'})}
+function syncLocationLabel(){const el=document.getElementById('city');if(el)el.textContent=discoveryCity||'Definir localização'}
+function openLocation(){document.getElementById('modalbody').innerHTML=`<h2>Sua região</h2><p style="color:var(--muted)">Informe cidade e bairro para encontrar profissionais que tenham esses dados no perfil.</p><label>Cidade</label><input id="locCity" placeholder="Ex.: Afonso Cláudio" value="${escapeAttr(discoveryCity)}"><label>Bairro (opcional)</label><input id="locNeighborhood" placeholder="Seu bairro" value="${escapeAttr(discoveryNeighborhood)}"><button class="lime-btn" style="width:100%" onclick="saveLocation()">Salvar localização</button><button class="small-btn" style="width:100%;margin-top:12px" onclick="useDeviceLocation()">Usar localização do aparelho</button><p id="locMsg" style="color:var(--muted)"></p>`;document.getElementById('modal').style.display='flex'}
+function saveLocation(){discoveryCity=document.getElementById('locCity').value.trim();discoveryNeighborhood=document.getElementById('locNeighborhood').value.trim();localStorage.setItem('movva_city',discoveryCity);localStorage.setItem('movva_neighborhood',discoveryNeighborhood);syncLocationLabel();closeModal();if(page==='explorar')loadDiscoverProfiles();toast('Localização atualizada')}
+function useDeviceLocation(){const msg=document.getElementById('locMsg');if(!navigator.geolocation){msg.textContent='Este navegador não oferece geolocalização.';return}msg.textContent='Solicitando permissão do aparelho...';navigator.geolocation.getCurrentPosition(pos=>{msg.textContent='Localização autorizada. Para proteger sua privacidade, informe cidade e bairro nos campos acima; não armazenamos suas coordenadas.';},err=>{msg.textContent=err.code===1?'Permissão negada. Você pode informar cidade e bairro manualmente.':'Não foi possível obter a localização. Informe cidade e bairro manualmente.'},{enableHighAccuracy:false,timeout:10000,maximumAge:300000})}
+async function loadDiscoverProfiles(){const el=document.getElementById('discoverList');if(!el)return;el.innerHTML='<div class="empty">Buscando profissionais...</div>';let q=movvaSupabase.from('profiles').select('id,display_name,city,neighborhood,bio,avatar_url,professional_profiles(specialties,experience_years,service_modes,hourly_rate)').eq('account_type','profissional').eq('is_public',true).order('display_name');if(discoveryCity)q=q.ilike('city',`%${discoveryCity}%`);if(discoveryNeighborhood)q=q.ilike('neighborhood',`%${discoveryNeighborhood}%`);const {data,error}=await q.limit(100);if(error){el.innerHTML='<div class="empty">Não foi possível carregar os profissionais agora.</div>';console.error(error);return}let rows=(data||[]).filter(p=>{const spec=(p.professional_profiles?.specialties||[]).join(' ');const text=`${p.display_name} ${p.city||''} ${p.neighborhood||''} ${p.bio||''} ${spec}`.toLowerCase();return text.includes(query.toLowerCase())&&(category==='Todos'||spec.toLowerCase().includes(category.toLowerCase()))});if(!rows.length){el.innerHTML=`<div class="empty">${discoveryCity?'Ainda não há profissionais cadastrados em '+escapeHtml(discoveryCity)+'.':'Defina sua cidade para filtrar os profissionais. '}Quando os contratos forem fechados e os perfis cadastrados, eles aparecerão aqui.</div>`;return}el.innerHTML=rows.map(p=>{const pp=p.professional_profiles||{};const specs=(pp.specialties||[]).join(' · ')||'Especialidades ainda não informadas';return `<article class="card listing"><div class="avatar">${initials(p.display_name)}</div><div style="flex:1;min-width:0"><h3>${escapeHtml(p.display_name||'Profissional MOVVA')}</h3><p>${escapeHtml(specs)}<br>${escapeHtml([p.neighborhood,p.city].filter(Boolean).join(' · ')||'Localização não informada')}<br>${pp.experience_years!=null?escapeHtml(String(pp.experience_years))+' anos de experiência':''}${pp.hourly_rate!=null?' · R$ '+Number(pp.hourly_rate).toFixed(2).replace('.',',')+'/h':''}</p><div class="row" style="margin-top:12px"><button class="small-btn" onclick="startConversation('${p.id}','${safeArg(p.display_name||'Profissional')}')">Enviar mensagem</button><button class="lime-btn" onclick="openBooking('${p.id}','${safeArg(p.display_name||'Profissional')}')">Solicitar horário</button></div></div></article>`}).join('')}
+
+
+async function loadConversations(){
+ const area=document.getElementById('messagesArea');if(!area)return;
+ const {data:{user}}=await movvaSupabase.auth.getUser();
+ if(!user){area.innerHTML='<div class="notice"><h2>Entre para acessar suas mensagens</h2><p>As conversas ficam salvas na sua conta e só podem ser vistas pelos participantes.</p><button class="lime-btn" onclick="openAuth()">Entrar ou criar conta</button></div>';return}
+ area.innerHTML='<div class="empty">Carregando conversas...</div>';
+ const {data,error}=await movvaSupabase.from('conversations').select('id,student_id,professional_id,created_at').or(`student_id.eq.${user.id},professional_id.eq.${user.id}`).order('created_at',{ascending:false});
+ if(error){area.innerHTML='<div class="empty">Não foi possível carregar suas conversas.</div>';console.error(error);return}
+ if(!data?.length){area.innerHTML='<div class="notice"><div class="symbol">▱</div><h2>Suas conexões começam aqui</h2><p>Encontre um profissional cadastrado e envie a primeira mensagem. Nenhum perfil fictício será exibido.</p><button class="lime-btn" onclick="go(\'explorar\')">Explorar profissionais</button></div>';return}
+ const otherIds=[...new Set(data.map(c=>c.student_id===user.id?c.professional_id:c.student_id))];
+ const [{data:profiles},{data:msgs}]=await Promise.all([
+  movvaSupabase.from('profiles').select('id,display_name').in('id',otherIds),
+  movvaSupabase.from('messages').select('conversation_id,body,created_at,sender_id').in('conversation_id',data.map(c=>c.id)).order('created_at',{ascending:false})
+ ]);
+ const names=Object.fromEntries((profiles||[]).map(p=>[p.id,p.display_name||'Membro MOVVA']));
+ const latest={};(msgs||[]).forEach(m=>{if(!latest[m.conversation_id])latest[m.conversation_id]=m});
+ area.innerHTML='<div class="chat-list">'+data.map(c=>{const other=c.student_id===user.id?c.professional_id:c.student_id;const name=names[other]||'Membro MOVVA';const last=latest[c.id];return `<button class="chat-item" onclick="openConversation('${c.id}','${escapeAttr(name)}')"><div class="avatar">${initials(name)}</div><div style="min-width:0;flex:1"><strong>${escapeHtml(name)}</strong><small>${last?escapeHtml(last.body):'Conversa iniciada. Envie uma mensagem.'}</small></div><span style="color:var(--muted)">›</span></button>`}).join('')+'</div>';
+}
+async function startConversation(proId,proName){
+ proName=decodeURIComponent(proName||'Profissional');
+ const {data:{user}}=await movvaSupabase.auth.getUser();
+ if(!user){openAuth();toast('Entre na sua conta para enviar mensagem.');return}
+ const {data:ownProfile,error:profileError}=await movvaSupabase.from('profiles').select('account_type').eq('id',user.id).single();
+ if(profileError||ownProfile?.account_type!=='aluno'){toast('A primeira mensagem deve ser iniciada por uma conta de aluno.');return}
+ let {data:conversation}=await movvaSupabase.from('conversations').select('id').eq('student_id',user.id).eq('professional_id',proId).maybeSingle();
+ if(!conversation){const {error}=await movvaSupabase.from('conversations').insert({student_id:user.id,professional_id:proId});if(error&&error.code!=='23505'){console.error(error);toast('Não foi possível iniciar a conversa.');return}const result=await movvaSupabase.from('conversations').select('id').eq('student_id',user.id).eq('professional_id',proId).single();conversation=result.data;if(result.error){console.error(result.error);toast('Não foi possível abrir a conversa.');return}}
+ openConversation(conversation.id,proName);
+}
+function openConversation(id,name){activeConversationId=id;activeConversationName=decodeURIComponent(name||'Conversa');render();}
+function backToConversations(){activeConversationId=null;activeConversationName='';render();}
+async function loadConversationMessages(){
+ const area=document.getElementById('messagesArea');if(!area||!activeConversationId)return;
+ const {data:{user}}=await movvaSupabase.auth.getUser();if(!user){area.innerHTML='<div class="empty">Entre na sua conta para continuar.</div>';return}
+ const {data:conversation,error:convError}=await movvaSupabase.from('conversations').select('id,student_id,professional_id').eq('id',activeConversationId).single();
+ if(convError||!conversation){area.innerHTML='<div class="empty">Esta conversa não está disponível para sua conta.</div>';return}
+ if(user.id!==conversation.student_id&&user.id!==conversation.professional_id){area.innerHTML='<div class="empty">Acesso não autorizado.</div>';return}
+ const {data,error}=await movvaSupabase.from('messages').select('id,sender_id,body,created_at').eq('conversation_id',activeConversationId).order('created_at',{ascending:true}).limit(300);
+ if(error){area.innerHTML='<div class="empty">Não foi possível carregar as mensagens.</div>';console.error(error);return}
+ area.innerHTML=`<div class="chat-thread"><div class="chat-head"><div class="avatar">${initials(activeConversationName)}</div><div style="flex:1"><strong>${escapeHtml(activeConversationName)}</strong><div class="meta">Conversa privada</div></div><button class="small-btn" onclick="loadConversationMessages()">↻ Atualizar</button></div><div class="chat-messages" id="chatMessages">${(data||[]).length?(data||[]).map(m=>`<div class="bubble ${m.sender_id===user.id?'mine':''}">${escapeHtml(m.body)}<small>${new Date(m.created_at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}</small></div>`).join(''):'<div class="empty" style="padding:25px">Diga olá e comece a conversa.</div>'}</div><div class="chat-compose"><textarea id="messageDraft" rows="2" maxlength="3000" placeholder="Escreva sua mensagem..."></textarea><button class="lime-btn" onclick="sendMessage()">Enviar</button></div><p id="messageStatus" class="meta"></p></div>`;
+ const box=document.getElementById('chatMessages');if(box)box.scrollTop=box.scrollHeight;
+}
+async function sendMessage(){
+ const input=document.getElementById('messageDraft'),status=document.getElementById('messageStatus');if(!input||!status)return;
+ const body=input.value.trim();if(!body){status.textContent='Digite uma mensagem antes de enviar.';return}
+ const {data:{user}}=await movvaSupabase.auth.getUser();if(!user){status.textContent='Entre novamente para continuar.';return}
+ status.textContent='Enviando...';
+ const {error}=await movvaSupabase.from('messages').insert({conversation_id:activeConversationId,sender_id:user.id,body});
+ if(error){status.textContent='Não foi possível enviar a mensagem.';console.error(error);return}
+ await loadConversationMessages();
+}
+
+function openBooking(proId,proName){
+ proName=decodeURIComponent(proName||'Profissional');
+ movvaSupabase.auth.getUser().then(({data:{user}})=>{
+  if(!user){openAuth();toast('Entre na sua conta para solicitar um horário.');return}
+  if(user.id===proId){toast('Você não pode solicitar um horário para si mesmo.');return}
+  const min=new Date(Date.now()+60*60*1000);min.setMinutes(min.getMinutes()-min.getTimezoneOffset());
+  const minValue=min.toISOString().slice(0,16);
+  document.getElementById('modalbody').innerHTML=`<h2>Solicitar horário</h2><p style="color:var(--muted)">Profissional: <strong>${escapeHtml(proName)}</strong></p><label>Data e horário desejados</label><input id="bookingWhen" type="datetime-local" min="${minValue}" required><label>Tipo de sessão</label><input id="bookingService" maxlength="100" placeholder="Ex.: aula experimental, treino funcional"><label>Observações (opcional)</label><textarea id="bookingNotes" rows="3" maxlength="800" placeholder="Conte algo importante para o profissional"></textarea><button class="lime-btn" style="width:100%" onclick="submitBooking('${proId}')">Enviar solicitação</button><p id="bookingMsg" style="color:var(--muted)"></p>`;
+  document.getElementById('modal').style.display='flex';
+ });
+}
+async function submitBooking(proId){
+ const msg=document.getElementById('bookingMsg'),when=document.getElementById('bookingWhen').value,service=document.getElementById('bookingService').value.trim()||'Aula / sessão',notes=document.getElementById('bookingNotes').value.trim();
+ if(!when){msg.textContent='Escolha uma data e um horário.';return}
+ const start=new Date(when);if(Number.isNaN(start.getTime())||start<=new Date()){msg.textContent='Escolha um horário futuro.';return}
+ const {data:{user}}=await movvaSupabase.auth.getUser();if(!user){msg.textContent='Entre novamente para continuar.';return}
+ msg.textContent='Enviando solicitação...';
+ const {error}=await movvaSupabase.from('bookings').insert({student_id:user.id,professional_id:proId,requested_start:start.toISOString(),service_name:service,notes:notes||null});
+ if(error){msg.textContent=error.message.includes('row-level security')?'Não foi possível enviar. Confira se o perfil profissional está ativo.':error.message;return}
+ closeModal();toast('Solicitação enviada! Aguarde a resposta do profissional.');go('agendamentos');
+}
+async function loadBookings(){
+ const el=document.getElementById('bookingList');if(!el)return;
+ const {data:{user}}=await movvaSupabase.auth.getUser();if(!user){el.innerHTML='<div class="empty">Entre na sua conta para consultar ou solicitar agendamentos.</div>';return}
+ el.innerHTML='<div class="empty">Carregando...</div>';
+ const {data,error}=await movvaSupabase.from('bookings').select('*').or(`student_id.eq.${user.id},professional_id.eq.${user.id}`).order('requested_start',{ascending:true});
+ if(error){el.innerHTML='<div class="empty">Não foi possível carregar os agendamentos.</div>';return}
+ if(!data?.length){el.innerHTML='<div class="empty">Você ainda não tem agendamentos. Quando solicitar um horário, ele aparecerá aqui.</div>';return}
+ const ids=[...new Set(data.map(x=>x.student_id===user.id?x.professional_id:x.student_id))];
+ const {data:profiles}=await movvaSupabase.from('profiles').select('id,display_name').in('id',ids);
+ const names=Object.fromEntries((profiles||[]).map(x=>[x.id,x.display_name]));
+ el.innerHTML=data.map(b=>{
+  const outgoing=b.student_id===user.id,other=names[outgoing?b.professional_id:b.student_id]|| (outgoing?'Profissional':'Aluno');
+  const date=new Date(b.requested_start).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+  const status={pendente:'Aguardando confirmação',confirmado:'Confirmado',recusado:'Recusado',cancelado:'Cancelado',concluido:'Concluído'}[b.status]||b.status;
+  let actions='';
+  if(!outgoing&&b.status==='pendente')actions=`<div class="row" style="margin-top:14px"><button class="small-btn" onclick="changeBooking('${b.id}','confirmado')">Confirmar</button><button class="small-btn" onclick="changeBooking('${b.id}','recusado')">Recusar</button></div>`;
+  if(outgoing&&b.status==='pendente')actions=`<div style="margin-top:14px"><button class="small-btn" onclick="changeBooking('${b.id}','cancelado')">Cancelar solicitação</button></div>`;
+  return `<article class="card pro-card"><div class="row" style="justify-content:space-between"><strong>${outgoing?'Profissional':'Solicitação de aluno'}: ${escapeHtml(other)}</strong><span class="status">${status}</span></div><p><strong>${escapeHtml(b.service_name)}</strong><br>${date}${b.notes?'<br>'+escapeHtml(b.notes):''}</p>${actions}</article>`;
+ }).join('');
+}
+async function changeBooking(id,status){
+ const {error}=await movvaSupabase.from('bookings').update({status}).eq('id',id);
+ if(error){toast('Não foi possível atualizar o agendamento.');console.error(error);return}
+ toast(status==='confirmado'?'Agendamento confirmado.':status==='recusado'?'Solicitação recusada.':'Solicitação cancelada.');loadBookings();
+}
+async function like(id){const {data:{user}}=await movvaSupabase.auth.getUser();if(!user){openAuth();toast('Entre para curtir publicações.');return}if(liked.has(id)){const {error}=await movvaSupabase.from('post_likes').delete().eq('post_id',id).eq('user_id',user.id);if(!error)liked.delete(id)}else{const {error}=await movvaSupabase.from('post_likes').insert({post_id:id,user_id:user.id});if(!error)liked.add(id)}renderList()}
+async function save(id){const {data:{user}}=await movvaSupabase.auth.getUser();if(!user){openAuth();toast('Entre para salvar publicações.');return}if(saved.has(id)){const {error}=await movvaSupabase.from('saved_posts').delete().eq('post_id',id).eq('user_id',user.id);if(!error)saved.delete(id)}else{const {error}=await movvaSupabase.from('saved_posts').insert({post_id:id,user_id:user.id});if(!error)saved.add(id)}renderList();toast(saved.has(id)?'Publicação salva':'Publicação removida dos salvos')}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';clearTimeout(window._toast);window._toast=setTimeout(()=>t.style.display='none',2400)}
+async function openComposer(kind){const {data:{session}}=await movvaSupabase.auth.getSession();if(!session){openAuth();toast('Entre na sua conta para publicar.');return}document.getElementById('modalbody').innerHTML=`<h2>${kind==='story'?'Criar story':'Criar publicação'}</h2><p style="color:var(--muted)">${kind==='story'?'Seu story ficará disponível por 24 horas.':'Compartilhe uma ideia, treino ou momento com a comunidade.'}</p><label>Texto</label><textarea id="composeText" rows="5" maxlength="${kind==='story'?500:2200}" placeholder="O que você quer compartilhar?"></textarea>${kind==='post'?`<label>Modalidade</label><select id="composeCategory"><option>Geral</option><option>Musculação</option><option>Funcional</option><option>Corrida</option><option>Yoga</option><option>Pilates</option></select>`:''}<button class="lime-btn" style="width:100%" onclick="publishContent('${kind}')">Publicar</button><p id="composeMsg" style="color:var(--muted)"></p>`;document.getElementById('modal').style.display='flex'}
+async function publishContent(kind){const text=document.getElementById('composeText').value.trim(),msg=document.getElementById('composeMsg');if(!text){msg.textContent='Escreva alguma coisa antes de publicar.';return}const {data:{user}}=await movvaSupabase.auth.getUser();if(!user){msg.textContent='Sua sessão expirou. Entre novamente.';return}const table=kind==='story'?'stories':'posts';const row=kind==='story'?{user_id:user.id,content:text}:{user_id:user.id,content:text,category:document.getElementById('composeCategory').value};const {error}=await movvaSupabase.from(table).insert(row);if(error){msg.textContent=error.message;return}closeModal();toast(kind==='story'?'Story publicado!':'Publicação enviada!');await loadFeed()}
+function openFilters(){document.getElementById('modalbody').innerHTML=`<h2>Filtros</h2><label>Modalidade</label><select id="mf"><option>Todos</option><option>Musculação</option><option>Funcional</option><option>Corrida</option><option>Yoga</option><option>Pilates</option></select><label>Distância</label><select><option>Até 10 km</option><option>Até 5 km</option><option>Até 20 km</option></select><button class="lime-btn" onclick="category=document.getElementById('mf').value;closeModal();render()">Aplicar filtros</button>`;document.getElementById('modal').style.display='flex'}
+function closeModal(){document.getElementById('modal').style.display='none'}
+function openAuth(){
+ document.getElementById('modalbody').innerHTML=`<h2>Entre na MOVVA</h2><p style="color:var(--muted)">Acesse sua conta ou crie seu perfil na comunidade.</p><div class="row"><button class="chip active" id="loginTab" onclick="authMode('login')">Entrar</button><button class="chip" id="signupTab" onclick="authMode('signup')">Criar conta</button></div><div id="authFields"></div>`;
+ authMode('login');document.getElementById('modal').style.display='flex';
+}
+function authMode(mode){
+ const box=document.getElementById('authFields');
+ document.getElementById('loginTab').classList.toggle('active',mode==='login');document.getElementById('signupTab').classList.toggle('active',mode==='signup');
+ box.innerHTML=`${mode==='signup'?`<label>Nome</label><input id="auName" placeholder="Seu nome completo" required><label>Tipo de conta</label><select id="auType"><option value="aluno">Aluno(a)</option><option value="profissional">Profissional</option></select><label>Cidade</label><input id="auCity" placeholder="Sua cidade"><label>Bairro</label><input id="auNeighborhood" placeholder="Seu bairro">`:''}<label>E-mail</label><input id="auEmail" type="email" autocomplete="email" placeholder="voce@email.com" required><label>Senha</label><input id="auPassword" type="password" autocomplete="${mode==='login'?'current-password':'new-password'}" placeholder="Mínimo de 8 caracteres" required><button class="lime-btn" style="width:100%" onclick="submitAuth('${mode}')">${mode==='login'?'Entrar':'Criar minha conta'}</button><p id="authMessage" style="color:var(--muted);line-height:1.5"></p>`;
+}
+async function submitAuth(mode){
+ const email=document.getElementById('auEmail').value.trim(),password=document.getElementById('auPassword').value;
+ const msg=document.getElementById('authMessage');
+ if(!email||!password){msg.textContent='Informe seu e-mail e sua senha.';return}
+ if(mode==='signup'&&password.length<8){msg.textContent='A senha precisa ter pelo menos 8 caracteres.';return}
+ msg.textContent='Aguarde...';
+ try{
+  let result;
+  if(mode==='signup'){
+   const metadata={display_name:document.getElementById('auName').value.trim(),account_type:document.getElementById('auType').value,city:document.getElementById('auCity').value.trim(),neighborhood:document.getElementById('auNeighborhood').value.trim()};
+   if(!metadata.display_name){msg.textContent='Informe seu nome.';return}
+   result=await movvaSupabase.auth.signUp({email,password,options:{data:metadata}});
+   if(result.error)throw result.error;
+   if(result.data.session){msg.textContent='Conta criada! Seu perfil está pronto.';closeModal();await refreshAuth();}
+   else{msg.textContent='Cadastro iniciado! Confira seu e-mail e confirme o endereço para ativar sua conta.';}
+  }else{
+   result=await movvaSupabase.auth.signInWithPassword({email,password});
+   if(result.error)throw result.error;
+   closeModal();await refreshAuth();toast('Login realizado com sucesso!');
+  }
+ }catch(e){msg.textContent=e.message||'Não foi possível concluir. Tente novamente.'}
+}
+async function refreshAuth(){
+ const {data:{session}}=await movvaSupabase.auth.getSession();const previousUser=currentUser?.id;currentUser=session?.user||null;if(previousUser!==currentUser?.id)startRealtime();
+ const b=document.getElementById('authBtn');
+ if(b){b.textContent=session?'Sair':'Entrar';b.onclick=session?signOutMovva:openAuth;}
+}
+async function signOutMovva(){await movvaSupabase.auth.signOut();await refreshAuth();toast('Você saiu da sua conta.');}
+movvaSupabase.auth.onAuthStateChange(()=>{refreshAuth();loadSaved().then(loadFeed)});refreshAuth();
+document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
+render();syncLocationLabel();loadFeed();
+</script>
+</body></html>
