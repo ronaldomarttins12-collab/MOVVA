@@ -38,6 +38,7 @@ main{max-width:1120px;margin:0 auto;padding:38px 24px 80px}.eyebrow{color:#7d857
 <button data-page="pagamentos"><svg viewBox="0 0 24 24"><path d="M3 6h16a2 2 0 0 1 2 2v13H5a2 2 0 0 1-2-2z"/><path d="M3 6V4a2 2 0 0 1 2-2h14v4m-2 8h4"/></svg>Pagamentos</button>
 <button data-page="mensagens"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.8-4.5A8.5 8.5 0 1 1 21 11.5Z"/></svg>Mensagens</button>
 <button data-page="salvos"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Salvos</button>
+<button data-page="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Meu perfil</button>
 </nav>
 <main id="app"></main>
 <div class="modal-back" id="modal"><div class="modal"><button class="close" onclick="closeModal()">×</button><div id="modalbody"></div></div></div><div class="toast" id="toast"></div>
@@ -99,7 +100,7 @@ function filters(){return `<div class="section-head"><h2>${page==='salvos'?'Sua 
 function renderList(){let list=posts.filter(p=>(category==='Todos'||p.category===category)&&(`${p.content} ${p.category} ${p.profile?.display_name||''} ${p.profile?.city||''}`).toLowerCase().includes(query.toLowerCase()));if(page==='salvos')list=list.filter(p=>saved.has(p.id));let el=document.getElementById('list');if(el)el.innerHTML=list.length?list.map(feedCard).join(''):`<div class="empty">${page==='salvos'?'Você ainda não salvou publicações.':'Ainda não há publicações por aqui. Quando você e os membros da MOVVA começarem a publicar, elas aparecerão neste feed.'}</div>`}
 function render(){
 document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
-let title={feed:'Bora se movimentar?',explorar:'Encontre sua próxima conexão',agendamentos:'Agendamentos',pagamentos:'Pagamentos',mensagens:'Mensagens',salvos:'Salvos'}[page];
+let title={feed:'Bora se movimentar?',explorar:'Encontre sua próxima conexão',agendamentos:'Agendamentos',pagamentos:'Pagamentos',mensagens:'Mensagens',salvos:'Salvos',perfil:'Meu perfil'}[page];
 let out=shell(title);
 if(page==='feed'){out+=`<section class="promo"><span class="tag">● SEU MOVIMENTO, SUA CONEXÃO</span><h2>O próximo passo<br>é mais fácil <span style="color:#c5f078">junto.</span></h2><p>Encontre seu personal, agende uma diária e transforme sua rotina.</p><button class="lime-btn" onclick="go('explorar')">Explore perto de você　→</button></section><section class="story"><button class="storyplus" onclick="openComposer('story')">＋</button><div><strong>Seu story</strong><p>Compartilhe um momento com validade de 24 horas.</p><div id="storiesList" style="margin-top:10px"></div></div></section><div class="row" style="margin:10px 0 22px"><button class="lime-btn" onclick="openComposer('post')">＋ Criar publicação</button></div>${filters()}<div id="list"></div>`}
 if(page==='explorar'){out+=`<div class="section-head"><h2>Profissionais cadastrados</h2><button class="filter-btn" onclick="openLocation()">⌖ ${escapeHtml(discoveryCity||'Definir cidade')}</button></div><p class="sub" style="font-size:16px">A busca considera os dados de cidade e bairro informados no perfil. A distância por GPS será adicionada quando houver coordenadas cadastradas.</p><input class="search" placeholder="Buscar nome ou especialidade..." value="${escapeAttr(query)}" oninput="query=this.value;loadDiscoverProfiles()"><div class="chips">${['Todos','Musculação','Funcional','Corrida','Yoga','Pilates'].map(x=>`<button class="chip ${category===x?'active':''}" onclick="category='${x}';loadDiscoverProfiles()">${x}</button>`).join('')}</div><div id="discoverList"><div class="empty">Carregando profissionais...</div></div>`}
@@ -107,7 +108,40 @@ if(page==='agendamentos'){out+=`<div class="notice"><div class="symbol">▦</div
 if(page==='pagamentos'){out+=`<div class="notice"><div class="symbol">▣</div><h2>Transparência em cada diária</h2><p>Nenhuma cobrança é feita nesta versão. A integração com um provedor de pagamentos ainda precisa ser configurada. Solicitações não representam pagamentos ou reservas confirmadas.</p><button class="lime-btn" onclick="go('explorar')">Explorar profissionais</button></div><div class="empty">Os profissionais cadastrados serão exibidos aqui quando os primeiros contratos forem fechados.</div>`}
 if(page==='mensagens'){out+=`<div class="section-head"><h2>${activeConversationId?'Conversa':'Suas conversas'}</h2>${activeConversationId?'<button class="filter-btn" onclick="backToConversations()">← Voltar</button>':'<button class="filter-btn" onclick="loadConversations()">↻ Atualizar</button>'}</div><div id="messagesArea"><div class="empty">Carregando mensagens...</div></div>`}
 if(page==='salvos'){out+=filters()+`<div id="list"></div>`}
-app.innerHTML=out;if(page==='feed'||page==='salvos')renderList();if(page==='explorar')loadDiscoverProfiles();if(page==='feed')renderStories();if(page==='agendamentos')loadBookings();if(page==='mensagens'){if(activeConversationId)loadConversationMessages();else loadConversations();}
+if(page==='perfil'){out+=`<div id="profileEditor"><div class="empty">Carregando seu perfil...</div></div>`}
+app.innerHTML=out;if(page==='feed'||page==='salvos')renderList();if(page==='explorar')loadDiscoverProfiles();if(page==='feed')renderStories();if(page==='agendamentos')loadBookings();if(page==='mensagens'){if(activeConversationId)loadConversationMessages();else loadConversations();}if(page==='perfil')loadProfileEditor();
+}
+async function loadProfileEditor(){
+ const el=document.getElementById('profileEditor');if(!el)return;
+ if(!currentUser){el.innerHTML='<div class="empty">Entre na sua conta para editar seu perfil.<br><button class="lime-btn" onclick="openAuth()">Entrar ou criar conta</button></div>';return}
+ el.innerHTML='<div class="empty">Carregando seus dados...</div>';
+ const {data:profile,error}=await movvaSupabase.from('profiles').select('id,account_type,display_name,city,neighborhood,bio,is_public').eq('id',currentUser.id).maybeSingle();
+ if(error||!profile){el.innerHTML='<div class="empty">Não foi possível carregar seu perfil. '+escapeHtml(error?.message||'Perfil ainda não encontrado.')+'</div>';return}
+ let professional={specialties:[],experience_years:'',service_modes:[],hourly_rate:''};
+ if(profile.account_type==='profissional'){
+  const {data,error:proError}=await movvaSupabase.from('professional_profiles').select('specialties,experience_years,service_modes,hourly_rate').eq('user_id',currentUser.id).maybeSingle();
+  if(proError){el.innerHTML='<div class="empty">Erro ao carregar dados profissionais: '+escapeHtml(proError.message)+'</div>';return}
+  if(data)professional={...professional,...data};
+ }
+ el.innerHTML=`<form class="card" style="padding:26px" onsubmit="event.preventDefault();saveProfile()"><p class="eyebrow">CONFIGURAÇÕES DA CONTA</p><h2 style="margin-top:0">Seus dados</h2><label>Nome de exibição</label><input id="pfName" maxlength="100" required value="${escapeAttr(profile.display_name||'')}"><label>Tipo de conta</label><input value="${profile.account_type==='profissional'?'Profissional':'Aluno(a)'}" disabled><label>Cidade</label><input id="pfCity" maxlength="100" value="${escapeAttr(profile.city||'')}" placeholder="Sua cidade"><label>Bairro</label><input id="pfNeighborhood" maxlength="100" value="${escapeAttr(profile.neighborhood||'')}" placeholder="Seu bairro"><label>Sobre você</label><textarea id="pfBio" rows="4" maxlength="1000" placeholder="Conte um pouco sobre você">${escapeHtml(profile.bio||'')}</textarea>${profile.account_type==='profissional'?`<hr style="border:0;border-top:1px solid var(--line);margin:26px 0"><h2>Perfil profissional</h2><p style="color:var(--muted)">Preencha estas informações para que as pessoas encontrem seu trabalho na MOVVA.</p><label>Especialidades (separe por vírgula)</label><input id="pfSpecialties" maxlength="500" value="${escapeAttr((professional.specialties||[]).join(', '))}" placeholder="Ex.: musculação, funcional, corrida"><label>Anos de experiência</label><input id="pfExperience" type="number" min="0" max="80" step="1" value="${professional.experience_years??''}" placeholder="Ex.: 5"><label>Modalidades de atendimento (separe por vírgula)</label><input id="pfModes" maxlength="300" value="${escapeAttr((professional.service_modes||[]).join(', '))}" placeholder="Ex.: presencial, online"><label>Valor por hora (R$)</label><input id="pfRate" type="number" min="0" step="0.01" value="${professional.hourly_rate??''}" placeholder="Opcional">`:''}<label style="display:flex;align-items:center;gap:10px;margin:20px 0"><input id="pfPublic" type="checkbox" style="width:auto;margin:0" ${profile.is_public?'checked':''}> Permitir que meu perfil seja encontrado na busca</label><button class="lime-btn" type="submit" style="width:100%">Salvar alterações</button><p id="profileMsg" style="color:var(--muted);line-height:1.5"></p></form>`;
+}
+async function saveProfile(){
+ if(!currentUser){openAuth();return}
+ const msg=document.getElementById('profileMsg');if(!msg)return;msg.textContent='Salvando...';
+ const display_name=document.getElementById('pfName').value.trim();if(!display_name){msg.textContent='Informe seu nome.';return}
+ const profileUpdate={display_name,city:document.getElementById('pfCity').value.trim()||null,neighborhood:document.getElementById('pfNeighborhood').value.trim()||null,bio:document.getElementById('pfBio').value.trim()||null,is_public:document.getElementById('pfPublic').checked,updated_at:new Date().toISOString()};
+ try{
+  const {data:accountProfile}=await movvaSupabase.from('profiles').select('account_type').eq('id',currentUser.id).maybeSingle();
+  if(accountProfile?.account_type==='profissional'){
+   const specialties=document.getElementById('pfSpecialties').value.split(',').map(x=>x.trim()).filter(Boolean);
+   const service_modes=document.getElementById('pfModes').value.split(',').map(x=>x.trim()).filter(Boolean);
+   const exp=document.getElementById('pfExperience').value;const rate=document.getElementById('pfRate').value;
+   const professionalUpdate={user_id:currentUser.id,specialties,service_modes,experience_years:exp===''?null:Number(exp),hourly_rate:rate===''?null:Number(rate),updated_at:new Date().toISOString()};
+   const {error:proError}=await movvaSupabase.from('professional_profiles').upsert(professionalUpdate,{onConflict:'user_id'});if(proError)throw proError;
+  }
+  const {error}=await movvaSupabase.from('profiles').update(profileUpdate).eq('id',currentUser.id);if(error)throw error;
+  msg.textContent='Perfil atualizado com sucesso!';toast('Perfil salvo.');
+ }catch(e){msg.textContent='Não foi possível salvar: '+(e.message||'erro inesperado');}
 }
 function go(p){page=p;query='';category='Todos';render();window.scrollTo({top:0,behavior:'smooth'})}
 function syncLocationLabel(){const el=document.getElementById('city');if(el)el.textContent=discoveryCity||'Definir localização'}
@@ -254,7 +288,7 @@ async function submitAuth(mode){
 async function refreshAuth(){
  const {data:{session}}=await movvaSupabase.auth.getSession();const previousUser=currentUser?.id;currentUser=session?.user||null;if(previousUser!==currentUser?.id)startRealtime();
  const b=document.getElementById('authBtn');
- if(b){b.textContent=session?'Sair':'Entrar';b.onclick=session?signOutMovva:openAuth;}
+ if(b){b.textContent=session?'Sair':'Entrar';b.onclick=session?signOutMovva:openAuth;}if(page==='perfil')loadProfileEditor();
 }
 async function signOutMovva(){await movvaSupabase.auth.signOut();await refreshAuth();toast('Você saiu da sua conta.');}
 movvaSupabase.auth.onAuthStateChange(()=>{refreshAuth();loadSaved().then(loadFeed)});refreshAuth();
