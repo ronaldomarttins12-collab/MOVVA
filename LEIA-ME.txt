@@ -1,0 +1,27 @@
+MOVVA — Atualização DateFit
+
+CONTEÚDO
+- index.html: versão atualizada do aplicativo com a área DateFit integrada.
+
+COMO PUBLICAR
+1. Abra o repositório https://github.com/ronaldomarttins12-collab/MOVVA
+2. Na raiz do repositório, substitua o arquivo index.html pelo deste pacote.
+3. Faça Commit changes.
+4. Aguarde o GitHub Pages atualizar e abra https://ronaldomarttins12-collab.github.io/MOVVA/
+
+O QUE FOI INTEGRADO
+- DateFit exclusivo para contas do tipo Aluno.
+- Perfil DateFit com modalidades Corrida e/ou Treino, academia, cidade, bairro e disponibilidade.
+- Cartões de descoberta com ações Passar e Tenho interesse.
+- Match somente quando o interesse é mútuo.
+- Lista de matches e envio de convites com atividade, data, horário e local.
+- Receber, aceitar ou recusar convites.
+- Aviso claro: se os participantes treinarem em academias diferentes, cada um paga sua própria diária/taxa diretamente à academia. A MOVVA não processa esse pagamento.
+
+OBSERVAÇÃO
+O projeto Supabase MOVVA já contém as tabelas DateFit. Também foi criada e verificada a função segura datefit_create_mutual_match, executável por usuários autenticados e não por usuários anônimos.
+
+TESTES TÉCNICOS REALIZADOS
+- Sintaxe JavaScript validada com node --check.
+- Arquivo HTML e chamadas principais do DateFit incluídos no pacote.
+- Não foi possível simular uma sessão autenticada real com dois alunos; faça o teste após publicar usando duas contas de aluno diferentes.
