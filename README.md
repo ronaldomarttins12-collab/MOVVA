@@ -1,26 +1,17 @@
 # MOVVA
 
-Aplicativo web MOVVA — comunidade, descoberta de profissionais, agendamentos e mensagens.
+Aplicação web MOVVA — sua dose diária de movimento.
 
-## Publicar pelo GitHub Pages
+## Publicação no GitHub Pages
+1. Envie `index.html` para a raiz do repositório MOVVA, substituindo o arquivo anterior.
+2. Confirme em **Commit changes**.
+3. Aguarde a atualização do GitHub Pages e abra o endereço público do projeto.
 
-1. Abra o repositório `MOVVA` no GitHub.
-2. Toque em **Add file** → **Upload files**.
-3. Envie `index.html` e `README.md` desta pasta.
-4. Toque em **Commit changes** para salvar os arquivos na branch principal.
-5. No repositório, abra **Settings** → **Pages**.
-6. Em **Build and deployment**, selecione **Deploy from a branch**.
-7. Escolha a branch `main` e a pasta `/ (root)`, depois toque em **Save**.
+## Recursos desta versão
+- Login e cadastro com Supabase Auth.
+- Perfil editável com foto, nome, biografia, cidade, bairro, telefone, WhatsApp e Instagram.
+- Perfil profissional com especialidades, experiência, modalidades e valor por hora.
+- Publicações e Stories com texto, fotos e vídeos.
+- Feed, busca de profissionais, curtidas, salvos, conversas e agendamentos.
 
-O GitHub Pages publicará o site em alguns instantes. O endereço costuma ser:
-`https://ronaldomarttins12-collab.github.io/MOVVA/`
-
-## Banco de dados
-
-O front-end usa Supabase JS v2 e está configurado para o projeto MOVVA já criado. A chave incluída no HTML é uma chave publicável (`sb_publishable_`), destinada ao uso no navegador. Nunca coloque neste arquivo uma chave `service_role` ou qualquer segredo administrativo.
-
-As tabelas e políticas RLS do banco devem permanecer configuradas no Supabase. Não execute scripts que apaguem ou recriem tabelas existentes.
-
-## Observação
-
-Este pacote contém o arquivo atual do aplicativo e instruções de publicação. Antes de divulgar o endereço ao público, faça um teste de cadastro, login, feed, agendamentos e mensagens com contas reais de teste.
+Os arquivos de mídia são enviados para o bucket público `movva-media` do Supabase, com limite de 50 MB por arquivo e políticas que restringem uploads à pasta do próprio usuário.
